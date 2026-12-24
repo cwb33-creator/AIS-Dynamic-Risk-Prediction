@@ -1,6 +1,6 @@
 # Dynamic prediction after ischaemic stroke in intensive care
 
-Software release candidate 0.1.0-rc.2 | Research use | No clinical deployment
+Software release 1.0.0 | Research use | No clinical deployment
 
 This repository accompanies *Vital signs and Glasgow Coma Scale scores for dynamic prediction of adverse events after ischaemic stroke in intensive care*. It contains an offline synthetic test suite and selected original analysis sources. It does not distribute clinical records, adjudications, model weights, patient predictions or database credentials. No clinical data are required to run the tests.
 
@@ -64,9 +64,11 @@ The archive is a source record, not an unattended rebuild. Some scripts execute 
 
 Run python -B verify_files.py from the repository root before running the examples. The verifier compares each listed file with SHA256SUMS. Version 0.1.0-rc.2 expands the original archive, adds an integrity check and updates documentation, citation and licensing. The analysis logic is unchanged. The review08 script aux.py is distributed as auxiliary.py for Windows compatibility. The synthetic reference JSON uses LF line endings.
 
+Version 1.0.0 is the first public release of the verified source tree.
+
 ## Citation
 
-Cui W, Fan Y, Li F, Wu Y, Yin L. Dynamic prediction after ischaemic stroke in intensive care: analysis code. Version 0.1.0-rc.2. [Software repository](https://github.com/cwb33-creator/AIS-Dynamic-Risk-Prediction). See [CITATION.cff](CITATION.cff) for machine-readable metadata. Cite the databases separately when using their records.
+Cui W, Fan Y, Li F, Wu Y, Yin L. Dynamic prediction after ischaemic stroke in intensive care: analysis code. Version 1.0.0. [Software repository](https://github.com/cwb33-creator/AIS-Dynamic-Risk-Prediction). See [CITATION.cff](CITATION.cff) for machine-readable metadata. Cite the databases separately when using their records.
 
 ## Licence and data access
 
