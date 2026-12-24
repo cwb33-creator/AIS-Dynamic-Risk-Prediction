@@ -1,0 +1,5 @@
+from base import *
+for d in 'EM':
+ ids=','.join(sorted({x['id'] for x in read(U.parent/'S06_v01/private/预测.csv') if x['库']==d}));assert re.fullmatch('[0-9,]+',ids)
+ q(d,(f"""select stay_id id,extract(epoch from charttime-intime)/60 t,extract(epoch from storetime-intime)/60 st,case when itemid=223835 then 'fio2' else 'device' end k,lower(trim(value)) v from mimiciv_icu.chartevents join mimiciv_icu.icustays using(stay_id,subject_id,hadm_id) where stay_id in ({ids}) and itemid in (223835,226732) and coalesce(warning,0)=0 and charttime between intime and least(outtime,intime+interval '48 hour')""" if d=='M' else f"""select patientunitstayid id,respchartoffset t,respchartentryoffset st,case when lower(respchartvaluelabel)='o2 device' then 'device' else 'fio2' end k,lower(trim(respchartvalue)) v from eicu_crd.respiratorycharting where patientunitstayid in ({ids}) and respchartoffset between 0 and 2880 and lower(respchartvaluelabel) in ('fio2','fio2 (%)','o2 device')"""),'oxygen')
+ print(d,Counter(r['v'] for r in read(P/(d+'oxygen.csv')) if r['k']=='device').most_common(18))

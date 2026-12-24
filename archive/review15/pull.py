@@ -1,0 +1,5 @@
+from base import *
+s=list(read(U.parent/'review14/private/滚动审查.csv'))
+for d in 'ME':
+ ids=','.join(sorted({r['id'] for r in s if r['库']==d and r['提前']=='1'}));assert re.fullmatch('[0-9,]+',ids)
+ q(d,(f"""select stay_id id,extract(epoch from charttime-intime)/60 t,extract(epoch from storetime-intime)/60 st,valuenum v,lower(trim(valueuom)) u from mimiciv_icu.icustays join mimiciv_hosp.admissions using(subject_id,hadm_id) join mimiciv_hosp.labevents using(subject_id,hadm_id) where stay_id in ({ids}) and charttime between greatest(admittime,intime-interval '7 days') and least(outtime,intime+interval '72 hours') and itemid=50912 and valuenum is not null""" if d=='M' else f"""select patientunitstayid id,labresultoffset t,labresultrevisedoffset st,labresult v,lower(trim(labmeasurenamesystem)) u from eicu_crd.patient join eicu_crd.lab using(patientunitstayid) where patientunitstayid in ({ids}) and lower(trim(labname))='creatinine' and labresultoffset between greatest(hospitaladmitoffset,-10080) and least(4320,unitdischargeoffset) and labresult is not null"""),'cr')

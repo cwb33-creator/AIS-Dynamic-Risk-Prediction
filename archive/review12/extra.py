@@ -1,0 +1,4 @@
+from base import *
+exec((U/'pull.py').read_text(encoding='utf-8-sig').split("q('M'")[0])
+q('M',m0+f"""select w.stay_id id,extract(epoch from p.starttime-intime)/60 t,extract(epoch from p.stoptime-intime)/60 f,lower(drug) k,lower(route) route from w join mimiciv_hosp.prescriptions p using(subject_id,hadm_id) where p.starttime<=least(outtime,intime+interval '72 hours') and lower(drug)~'{rx}'""",'ord')
+q('E',f"""select p.patientunitstayid id,i.infusionoffset+p.hospitaladmitoffset-o.hospitaladmitoffset t,lower(drugname) k,drugrate v,infusionrate rate from eicu_crd.patient p join eicu_crd.patient o using(patienthealthsystemstayid) join eicu_crd.infusiondrug i on i.patientunitstayid=o.patientunitstayid where p.patientunitstayid in ({','.join(sorted({x['id'] for x in read(U.parent/'review11/private/标签核对.csv') if x['库']=='E'}))}) and o.hospitaladmitoffset>p.hospitaladmitoffset and lower(drugname)~'{rx}'""",'allprev')

@@ -1,0 +1,17 @@
+*
+!*/
+!*.py
+!*.cs
+!/.gitignore
+!/requirements.txt
+!/README.md
+!/CITATION.cff
+!/SHA256SUMS
+!/demo/expected.json
+**/private/
+**/汇总/
+**/锁定/
+**/.venv/
+**/__pycache__/
+!/LICENSE
+!/.gitattributes

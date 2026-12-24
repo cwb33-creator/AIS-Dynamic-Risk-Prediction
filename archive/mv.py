@@ -1,0 +1,2 @@
+from core import *
+q('M',m+"""select w.stay_id id,round(extract(epoch from c.charttime-w.intime)/60,4) t,round(extract(epoch from c.storetime-w.intime)/60,4) st,c.itemid k,c.valuenum v,case when c.itemid=229649 then lower(trim(c.value)) end txt from w join mimiciv_icu.chartevents c using(stay_id,hadm_id,subject_id) where c.itemid in (229649,220045,220210,224690,220277,220052,220181,225312,223901,220739,223900,220050,220051,220179,220180,223761,223762) and c.charttime>=w.intime and c.charttime<=least(w.intime+interval '48 hours',w.outtime) and coalesce(c.warning,0)=0""",'v')

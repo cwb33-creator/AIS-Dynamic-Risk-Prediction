@@ -1,0 +1,6 @@
+from base import *
+exec((U/'pull.py').read_text(encoding='utf-8-sig').split("m0=")[0])
+for d in 'ME':
+ a=','.join(sorted({x['id'] for x in read(U.parent/'review11/private/标签核对.csv') if x['库']==d}));assert re.fullmatch('[0-9,]+',a)
+ if d=='M':q(d,f"""select w.stay_id id,extract(epoch from i.starttime-w.intime)/60 t,extract(epoch from i.endtime-w.intime)/60 f,i.itemid k,i.rate v from mimiciv_icu.icustays w join mimiciv_icu.inputevents i on w.hadm_id=i.hadm_id and w.stay_id<>i.stay_id where w.stay_id in ({a}) and i.starttime<=w.intime and i.endtime>i.starttime and i.itemid in (221906,221289,221749,222315,221662,229630,229631,229632) and lower(i.statusdescription)<>'rewritten' and i.rate>0""",'prior')
+ else:q(d,f"""select p.patientunitstayid id,i.infusionoffset+p.hospitaladmitoffset-o.hospitaladmitoffset t,o.unitdischargeoffset+p.hospitaladmitoffset-o.hospitaladmitoffset f,lower(drugname) k,drugrate v from eicu_crd.patient p join eicu_crd.patient o using(patienthealthsystemstayid) join eicu_crd.infusiondrug i on i.patientunitstayid=o.patientunitstayid where p.patientunitstayid in ({a}) and o.hospitaladmitoffset>p.hospitaladmitoffset and i.infusionoffset<=o.unitdischargeoffset and lower(drugname)~'{rx}'""",'prior')

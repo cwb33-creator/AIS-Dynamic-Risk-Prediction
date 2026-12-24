@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite this software when using the analysis code."
+type: software
+title: "Dynamic prediction after ischaemic stroke in intensive care: analysis code"
+version: "0.1.0-rc.2"
+authors:
+  - family-names: Cui
+    given-names: Wanbin
+  - family-names: Fan
+    given-names: Yukun
+  - family-names: Li
+    given-names: Fanyou
+  - family-names: Wu
+    given-names: Yi
+  - family-names: Yin
+    given-names: Lin
+license: MIT
+repository-code: "https://github.com/cwb33-creator/AIS-Dynamic-Risk-Prediction"
+abstract: "Analysis scripts and synthetic verification tests for repeated landmark prediction of acute kidney injury, sustained vasopressor initiation or ICU death after ischaemic stroke."
+keywords:
+  - ischaemic stroke
+  - intensive care
+  - dynamic prediction
+  - external validation

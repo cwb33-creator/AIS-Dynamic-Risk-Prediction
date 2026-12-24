@@ -1,0 +1,6 @@
+from base import *
+def run(s,f):pull('E',s,f)
+run("""select patientunitstayid id,diagnosisoffset t,lower(diagnosisstring) k from w join eicu_crd.diagnosis using(patientunitstayid) where diagnosisoffset<=least(ue,4320) and lower(diagnosisstring)~'pneumonia|sepsis|septic shock|deep vein|deep venous|dvt|intubat|mechanical ventilation'""",'dx')
+run("""select distinct patientunitstayid id,culturetakenoffset t from w join eicu_crd.microlab using(patientunitstayid) where culturetakenoffset<=least(ue,4320)""",'cult')
+run("""select patientunitstayid id,drugorderoffset t,drugstartoffset s,drugstopoffset f,lower(drugname) k,drugordercancelled c from w join eicu_crd.medication using(patientunitstayid) where drugorderoffset<=least(ue,4320) and lower(drugname)~'norepinephrine|levophed|phenylephrine|vasopressin|neosynephrine|^dopamine|^epinephrine|vancomycin|ceftriaxone|cefepime|piperacillin|meropenem|azithromycin|levofloxacin|zosyn|rocephin|ampicillin'""",'ord')
+run("""select distinct patientunitstayid id,respchartoffset t,respchartentryoffset st,lower(respchartvaluelabel) k,lower(respchartvalue) v from w join eicu_crd.respiratorycharting using(patientunitstayid) where respchartoffset<=least(ue,4320) and lower(respchartvaluelabel)~'ett|endotracheal|airway type|intubat|extubat|ventilator mode|o2 device|trach tube'""",'resp')

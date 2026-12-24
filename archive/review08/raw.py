@@ -1,0 +1,2 @@
+from base import *
+pull('M',"""select w.stay_id id,round(extract(epoch from endtime-intime)/60) t,coalesce(pao2fio2ratio_vent,pao2fio2ratio_novent) pf,(pao2fio2ratio_vent is not null)::int vent,platelet_min p,bilirubin_max l,meanbp_min bp,gcs_min g,creatinine_max k,uo_24hr u,rate_epinephrine ep,rate_norepinephrine ne,rate_dopamine dop,rate_dobutamine dob from w join mimiciv_derived.sofa using(stay_id) where endtime between intime and least(outtime,intime+interval '72 hours')""",'raw')

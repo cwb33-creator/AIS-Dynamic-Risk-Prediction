@@ -1,0 +1,2 @@
+from source import *
+q('E',"""select patientunitstayid id,diagnosisoffset t,case when diagnosisstring ilike '%|ischemic stroke%' and upper(icd9code)~'(^|[, ]+)(I63|43[34][.]?[0-9]1)' then 'ais' else 'bleed' end k from eicu_crd.diagnosis where diagnosisoffset between 0 and 2880 and ((diagnosisstring ilike '%|ischemic stroke%' and upper(icd9code)~'(^|[, ]+)(I63|43[34][.]?[0-9]1)') or upper(icd9code)~'(^|[, ]+)(I6[012]|43[012])')""",'dx')

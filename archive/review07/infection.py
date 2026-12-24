@@ -1,0 +1,4 @@
+from base import *
+pull("M","""select w.stay_id id,extract(epoch from admittime-intime)/60 ha,extract(epoch from s.suspected_infection_time-intime)/60 t,extract(epoch from greatest(s.antibiotic_time,s.culture_time)-intime)/60 st from w left join mimiciv_derived.suspicion_of_infection s on s.stay_id=w.stay_id and s.suspected_infection_time<=least(outtime,intime+interval '72 hours')""","susp")
+pull("E","""select distinct patientunitstayid id,treatmentoffset t,lower(treatmentstring) k from w join eicu_crd.treatment using(patientunitstayid) where treatmentoffset<=least(ue,4320) and lower(treatmentstring)~'pneumonia|sepsis|septic shock|deep vein|deep venous|dvt|vasoactive|norepinephrine|epinephrine|dopamine|vasopressin|phenylephrine|invasive mechanical'""","tx2")
+q("E","select table_name from information_schema.tables where table_schema='eicu_crd' and table_name~'radiol|imaging|sofa|sepsis|ultraso'")
